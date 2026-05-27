@@ -123,7 +123,7 @@ function TopBar({
           </div>
           <CopyHtmlButton editor={editor} title={title} />
           <a
-            href="https://app.warera.io/article/new"
+            href="https://app.warera.io/news/write"
             target="_blank"
             rel="noopener noreferrer"
             className="tb-btn"
@@ -177,7 +177,7 @@ function PasteHint() {
       <ol className="ml-4 list-decimal space-y-1">
         <li>Click <span className="font-mono text-accent">⎘ Copy HTML</span> above.</li>
         <li>
-          Open <a className="text-accent hover:underline" href="https://app.warera.io/article/new" target="_blank" rel="noopener noreferrer">War Era's new-article editor</a>.
+          Open <a className="text-accent hover:underline" href="https://app.warera.io/news/write" target="_blank" rel="noopener noreferrer">War Era's new-article editor</a>.
         </li>
         <li>Paste into the body. War Era's editor preserves the formatting.</li>
       </ol>
