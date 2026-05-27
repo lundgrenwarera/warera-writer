@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import { useEditor, EditorContent, type Editor } from "@tiptap/react";
 import { makeExtensions } from "../lib/editor-extensions";
-import { looksLikeMarkdown, markdownToHtml } from "../lib/markdown";
 
 type Props = {
   initialHtml: string;
@@ -22,18 +21,6 @@ export function EditorView({ initialHtml, onChange, onEditor }: Props) {
       attributes: {
         class: "ProseMirror tiptap-block prose-none",
         spellcheck: "true",
-      },
-      handlePaste(_view, event) {
-        const clipboard = event.clipboardData;
-        if (!clipboard) return false;
-        const html = clipboard.getData("text/html");
-        if (html && html.trim()) return false;
-        const text = clipboard.getData("text/plain");
-        if (!text || !looksLikeMarkdown(text)) return false;
-        event.preventDefault();
-        const converted = markdownToHtml(text);
-        editor?.chain().focus().insertContent(converted, { parseOptions: { preserveWhitespace: false } }).run();
-        return true;
       },
       handleDrop(view, event) {
         const url = event.dataTransfer?.getData(CUSTOM_DRAG_MIME);

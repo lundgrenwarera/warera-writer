@@ -7,6 +7,7 @@ import TextStyle from "@tiptap/extension-text-style";
 import FontFamily from "@tiptap/extension-font-family";
 import Placeholder from "@tiptap/extension-placeholder";
 import Youtube from "@tiptap/extension-youtube";
+import { Markdown } from "tiptap-markdown";
 
 const AlignedImage = Image.extend({
   addAttributes() {
@@ -60,6 +61,13 @@ export function makeExtensions(opts: { placeholder: string }) {
       modestBranding: true,
       width: 640,
       height: 360,
+    }),
+    Markdown.configure({
+      html: true,
+      transformPastedText: true,
+      transformCopiedText: false,
+      breaks: false,
+      linkify: true,
     }),
   ];
 }
